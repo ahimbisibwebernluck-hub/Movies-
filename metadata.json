@@ -1,0 +1,6 @@
+{
+  "name": "Benks",
+  "description": "Benks Movie Theater app for browsing and purchasing movies online for UGX 2,000 via MTN MoMo and Airtel Money, featuring integrated search and user profile management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,151 @@
+package com.example.model
+
+object MovieCatalog {
+    val genres = listOf(
+        "All",
+        "Action",
+        "Thriller",
+        "Adventure",
+        "Sci-Fi",
+        "Comedy",
+        "Drama",
+        "Documentary"
+    )
+
+    val movies: List<Movie> = listOf(
+        Movie(
+            id = "kampala_nights",
+            title = "Kampala Nights",
+            tagline = "Every neon reflection hides a secret.",
+            description = "When an encrypted ledger surfaces in downtown Kampala during a torrential monsoon night, a suspended investigator has until sunrise to outrun a syndicate shadowing the city's boda corridors.",
+            genre = "Thriller",
+            director = "Ssemakula Ronald",
+            cast = listOf("Grace Nakato", "David Okello", "Amina Namukasa"),
+            language = "English • Luganda",
+            releaseYear = 2026L,
+            durationMinutes = 118L,
+            rating = 4.9,
+            ageRating = "16+",
+            posterKey = "img_poster_kampala_nights",
+            featured = true,
+            published = true
+        ),
+        Movie(
+            id = "nile_horizon",
+            title = "Nile Horizon",
+            tagline = "Beyond the rapids lies the oldest map.",
+            description = "Three hydrologists embarking on an expedition from Jinja to Murchison Falls uncover an uncharted canyon chamber that forces them to choose between glory and protecting the valley.",
+            genre = "Adventure",
+            director = "Miriam Kabonesa",
+            cast = listOf("Samuel Kigozi", "Fiona Atieno", "Joseph Mugisha"),
+            language = "English • Swahili",
+            releaseYear = 2025L,
+            durationMinutes = 132L,
+            rating = 4.8,
+            ageRating = "PG-13",
+            posterKey = "img_poster_nile_horizon",
+            featured = true,
+            published = true
+        ),
+        Movie(
+            id = "cyber_victoria",
+            title = "Cyber Victoria",
+            tagline = "2089. The lake remembers everything.",
+            description = "On the floating solar spires of Neo-Entebbe, a young orbital architect discovers that the holographic sky rings powering East Africa are counting down to a total grid reset.",
+            genre = "Sci-Fi",
+            director = "Kato Emmanuel",
+            cast = listOf("Zuri Namono", "Brian Byaruhanga", "Lydia Chebet"),
+            language = "English",
+            releaseYear = 2026L,
+            durationMinutes = 124L,
+            rating = 4.7,
+            ageRating = "13+",
+            posterKey = "img_poster_cyber_victoria",
+            featured = true,
+            published = true
+        ),
+        Movie(
+            id = "rolex_heist",
+            title = "The Rolex Heist",
+            tagline = "Two eggs, one chapati, zero getaway plan.",
+            description = "A street-food chef from Wandegeya accidentally swaps his secret spice briefcase with a high-stakes art smuggler, triggering a chaotic cross-country chase in a bright orange 1978 coupe.",
+            genre = "Comedy",
+            director = "Patience Birungi",
+            cast = listOf("Moses Tumusiime", "Sarah Nambi", "Ivan Ssebugwawo"),
+            language = "English • Luganda",
+            releaseYear = 2025L,
+            durationMinutes = 104L,
+            rating = 4.9,
+            ageRating = "PG-13",
+            posterKey = "img_poster_rolex_heist",
+            featured = true,
+            published = true
+        ),
+        Movie(
+            id = "entebbe_protocol",
+            title = "Entebbe Protocol",
+            tagline = "Forty minutes to clear the runway.",
+            description = "A midnight radar blackout locks down the lakeside tarmac while an air-traffic controller races against rogue cyber-mercenaries to guide a diplomatic flight safely home.",
+            genre = "Action",
+            director = "Denis Ochieng",
+            cast = listOf("Captain Isaac Lubega", "Racheal Akello", "Peter Musoke"),
+            language = "English",
+            releaseYear = 2026L,
+            durationMinutes = 115L,
+            rating = 4.6,
+            ageRating = "16+",
+            featured = false,
+            published = true
+        ),
+        Movie(
+            id = "equator_echoes",
+            title = "Equator Echoes",
+            tagline = "Two sides of the line, one unforgettable melody.",
+            description = "Separated for a decade between Masaka and London, an acoustic cellist returns to her childhood village to rebuild her late father's community radio station.",
+            genre = "Drama",
+            director = "Claire Nabwire",
+            cast = listOf("Esther Kyomuhendo", "Daniel Ssali", "Beatrice Katushabe"),
+            language = "English • Luganda",
+            releaseYear = 2024L,
+            durationMinutes = 128L,
+            rating = 4.8,
+            ageRating = "PG",
+            featured = false,
+            published = true
+        ),
+        Movie(
+            id = "kigezi_mist",
+            title = "Mist of Kigezi",
+            tagline = "Above the terraced hills, nature speaks.",
+            description = "Filmed over four rainy seasons in southwestern Uganda, this intimate feature follows conservationists and local beekeepers safeguarding the emerald canopy of Kigezi.",
+            genre = "Documentary",
+            director = "Rogers Twesigye",
+            cast = listOf("Dr. Gladys Mirembe", "Bwindi Rangers"),
+            language = "English • Rukiga",
+            releaseYear = 2025L,
+            durationMinutes = 92L,
+            rating = 4.7,
+            ageRating = "G",
+            featured = false,
+            published = true
+        ),
+        Movie(
+            id = "boda_drift",
+            title = "Boda Drift: Turbo",
+            tagline = "Zero traffic. Maximum heart.",
+            description = "A fearless courier enters Kampala's underground electric-bike time trials to win the medical fund that will save her brother's motorsport workshop.",
+            genre = "Action",
+            director = "Ssemakula Ronald",
+            cast = listOf("Kevyn Kizza", "Phiona Namutebi", "Tendo Marvin"),
+            language = "English • Luganda",
+            releaseYear = 2026L,
+            durationMinutes = 108L,
+            rating = 4.5,
+            ageRating = "13+",
+            featured = false,
+            published = true
+        )
+    )
+
+    fun findById(movieId: String): Movie? = movies.firstOrNull { it.id == movieId }
+}

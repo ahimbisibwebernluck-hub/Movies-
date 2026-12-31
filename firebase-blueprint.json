@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "Movie": {
+      "title": "Movie",
+      "description": "Public Benks Movie Theater catalog item with title, details, and poster metadata, priced at UGX 2,000.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Movie title."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Short promotional cinema tagline."
+        },
+        "description": {
+          "type": "string",
+          "description": "Full movie synopsis and plot details."
+        },
+        "genre": {
+          "type": "string",
+          "description": "Primary movie genre."
+        },
+        "director": {
+          "type": "string",
+          "description": "Film director name."
+        },
+        "cast": {
+          "type": "array",
+          "description": "Featured cast members (max 20)."
+        },
+        "language": {
+          "type": "string",
+          "description": "Audio/subtitle languages."
+        },
+        "releaseYear": {
+          "type": "integer",
+          "description": "Release year."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Runtime in minutes."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Audience rating out of 5.0."
+        },
+        "ageRating": {
+          "type": "string",
+          "description": "Content rating such as PG-13 or 16+."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "Optional remote HTTPS URL for movie poster artwork."
+        },
+        "posterKey": {
+          "type": "string",
+          "description": "Bundled drawable poster identifier."
+        },
+        "priceUgx": {
+          "type": "integer",
+          "description": "Fixed online ticket price in Ugandan Shillings (2000)."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the movie is published globally for all users."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the movie appears in the theater spotlight carousel."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the user/publisher that registered the catalog entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when movie entry was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when movie entry was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "title",
+        "tagline",
+        "description",
+        "genre",
+        "director",
+        "cast",
+        "language",
+        "releaseYear",
+        "durationMinutes",
+        "rating",
+        "ageRating",
+        "posterUrl",
+        "posterKey",
+        "priceUgx",
+        "published",
+        "featured",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Benks Movie Theater user profile, mobile money preferences, and movie watchlist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in Benks profile and greetings."
+        },
+        "email": {
+          "type": "string",
+          "description": "User Google account email address."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Saved Ugandan Mobile Money phone number (MTN or Airtel)."
+        },
+        "preferredProvider": {
+          "type": "string",
+          "enum": ["MTN_MOMO", "AIRTEL_MONEY"],
+          "description": "Preferred Mobile Money payment provider."
+        },
+        "favoriteGenre": {
+          "type": "string",
+          "description": "User's preferred movie genre."
+        },
+        "avatarId": {
+          "type": "string",
+          "description": "Selected cinema avatar emblem identifier."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short user cinema bio."
+        },
+        "watchlistIds": {
+          "type": "array",
+          "description": "Bounded list of bookmarked movie IDs (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "phoneNumber",
+        "preferredProvider",
+        "favoriteGenre",
+        "avatarId",
+        "bio",
+        "watchlistIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MoviePurchase": {
+      "title": "MoviePurchase",
+      "description": "Immutable UGX 2,000 movie purchase receipt paid via MTN MoMo or Airtel Money.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the buyer."
+        },
+        "movieId": {
+          "type": "string",
+          "description": "Catalog movie identifier matching the document ID."
+        },
+        "movieTitle": {
+          "type": "string",
+          "description": "Movie title at time of purchase."
+        },
+        "amountUgx": {
+          "type": "integer",
+          "description": "Fixed online cinema price in Ugandan Shillings (2000)."
+        },
+        "paymentProvider": {
+          "type": "string",
+          "enum": ["MTN_MOMO", "AIRTEL_MONEY"],
+          "description": "Mobile Money network used for payment."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Mobile Money phone number billed for the UGX 2,000 ticket."
+        },
+        "transactionRef": {
+          "type": "string",
+          "description": "Unique Mobile Money transaction reference ID."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["COMPLETED"],
+          "description": "Terminal purchase status."
+        },
+        "purchasedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the purchase completed (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "movieId",
+        "movieTitle",
+        "amountUgx",
+        "paymentProvider",
+        "phoneNumber",
+        "transactionRef",
+        "status",
+        "purchasedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/movies/{movieId}": {
+      "schema": { "$ref": "#/entities/Movie" },
+      "description": "Publicly readable movie catalog available to all users worldwide."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences document owned by userId."
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/MoviePurchase" },
+      "description": "User's purchased movies and Mobile Money receipts."
+    }
+  }
+}

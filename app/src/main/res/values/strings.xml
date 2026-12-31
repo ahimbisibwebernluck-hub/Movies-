@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Benks</string>
+    <string name="brand_title">BENKS</string>
+    <string name="brand_tagline">Online Movie Theater • UGX 2,000 Any Movie</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_home">Theater</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_library">My Movies</string>
+    <string name="nav_profile">Profile</string>
+    <string name="price_ugx">UGX 2,000</string>
+    <string name="buy_now_cta">Buy &amp; Watch • UGX 2,000</string>
+    <string name="watch_now_cta">Watch Movie Now</string>
+</resources>

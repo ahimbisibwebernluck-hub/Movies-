@@ -1,0 +1,237 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidProvider(provider) {
+      return provider is string && (provider == 'MTN_MOMO' || provider == 'AIRTEL_MONEY');
+    }
+
+    function isValidMovie(data) {
+      return data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 100 &&
+             data.tagline is string &&
+             data.tagline.size() <= 160 &&
+             data.description is string &&
+             data.description.size() >= 1 &&
+             data.description.size() <= 1000 &&
+             data.genre is string &&
+             data.genre.size() >= 1 &&
+             data.genre.size() <= 40 &&
+             data.director is string &&
+             data.director.size() >= 1 &&
+             data.director.size() <= 80 &&
+             data.cast is list &&
+             data.cast.size() <= 20 &&
+             (data.cast.size() == 0 || data.cast[0] is string) &&
+             data.language is string &&
+             data.language.size() >= 1 &&
+             data.language.size() <= 60 &&
+             data.releaseYear is int &&
+             data.releaseYear >= 1900 &&
+             data.releaseYear <= 2100 &&
+             data.durationMinutes is int &&
+             data.durationMinutes >= 1 &&
+             data.durationMinutes <= 600 &&
+             data.rating is number &&
+             data.rating >= 0.0 &&
+             data.rating <= 5.0 &&
+             data.ageRating is string &&
+             data.ageRating.size() >= 1 &&
+             data.ageRating.size() <= 16 &&
+             data.posterUrl is string &&
+             data.posterUrl.size() <= 500 &&
+             data.posterKey is string &&
+             data.posterKey.size() <= 80 &&
+             data.priceUgx is int &&
+             data.priceUgx == 2000 &&
+             data.published is bool &&
+             data.featured is bool &&
+             data.createdBy is string &&
+             data.createdBy.size() >= 1 &&
+             data.createdBy.size() <= 128;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.displayName is string &&
+             data.displayName.size() >= 1 &&
+             data.displayName.size() <= 60 &&
+             data.email is string &&
+             data.email.size() >= 3 &&
+             data.email.size() <= 120 &&
+             data.phoneNumber is string &&
+             data.phoneNumber.size() <= 20 &&
+             isValidProvider(data.preferredProvider) &&
+             data.favoriteGenre is string &&
+             data.favoriteGenre.size() >= 1 &&
+             data.favoriteGenre.size() <= 30 &&
+             data.avatarId is string &&
+             data.avatarId.size() >= 1 &&
+             data.avatarId.size() <= 30 &&
+             data.bio is string &&
+             data.bio.size() <= 200 &&
+             data.watchlistIds is list &&
+             data.watchlistIds.size() <= 50 &&
+             (data.watchlistIds.size() == 0 || data.watchlistIds[0] is string);
+    }
+
+    function isValidMoviePurchase(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             isValidId(data.movieId) &&
+             data.movieTitle is string &&
+             data.movieTitle.size() >= 1 &&
+             data.movieTitle.size() <= 100 &&
+             data.amountUgx is int &&
+             data.amountUgx == 2000 &&
+             isValidProvider(data.paymentProvider) &&
+             data.phoneNumber is string &&
+             data.phoneNumber.size() >= 9 &&
+             data.phoneNumber.size() <= 20 &&
+             data.transactionRef is string &&
+             data.transactionRef.size() >= 6 &&
+             data.transactionRef.size() <= 40 &&
+             data.status is string &&
+             data.status == 'COMPLETED';
+    }
+
+    // Public Movie Catalog readable by all people of the world
+    match /movies/{movieId} {
+      allow get: if isValidId(movieId) && (resource == null || existing().published == true);
+      allow list: if existing().published == true;
+
+      allow create: if isSignedIn() &&
+                       isValidId(movieId) &&
+                       incoming().createdBy == request.auth.uid &&
+                       incoming().published == true &&
+                       incoming().keys().hasAll([
+                         'title', 'tagline', 'description', 'genre', 'director',
+                         'cast', 'language', 'releaseYear', 'durationMinutes',
+                         'rating', 'ageRating', 'posterUrl', 'posterKey',
+                         'priceUgx', 'published', 'featured', 'createdBy',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'title', 'tagline', 'description', 'genre', 'director',
+                         'cast', 'language', 'releaseYear', 'durationMinutes',
+                         'rating', 'ageRating', 'posterUrl', 'posterKey',
+                         'priceUgx', 'published', 'featured', 'createdBy',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidMovie(incoming());
+
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'email', 'phoneNumber',
+                         'preferredProvider', 'favoriteGenre', 'avatarId',
+                         'bio', 'watchlistIds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'phoneNumber',
+                         'preferredProvider', 'favoriteGenre', 'avatarId',
+                         'bio', 'watchlistIds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().email == existing().email &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time && (
+                         // Action 1: Edit Profile & Mobile Money Preferences
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'phoneNumber', 'preferredProvider',
+                           'favoriteGenre', 'avatarId', 'bio', 'updatedAt'
+                         ]) ||
+                         // Action 2: Update Watchlist
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'watchlistIds', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+
+      match /purchases/{purchaseId} {
+        allow get: if isSignedIn() &&
+                      isValidId(userId) &&
+                      isValidId(purchaseId) &&
+                      request.auth.uid == userId;
+
+        allow list: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(purchaseId) &&
+                         request.auth.uid == userId &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().movieId == purchaseId &&
+                         incoming().keys().hasAll([
+                           'userId', 'movieId', 'movieTitle', 'amountUgx',
+                           'paymentProvider', 'phoneNumber', 'transactionRef',
+                           'status', 'purchasedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'movieId', 'movieTitle', 'amountUgx',
+                           'paymentProvider', 'phoneNumber', 'transactionRef',
+                           'status', 'purchasedAt'
+                         ]) &&
+                         incoming().purchasedAt is timestamp &&
+                         incoming().purchasedAt <= request.time &&
+                         isValidMoviePurchase(incoming());
+
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}
